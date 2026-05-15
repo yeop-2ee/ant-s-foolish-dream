@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 투자 어드바이저</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.7; }
+            30% { transform: translateY(-8px); opacity: 1; }
+        }
+        .typing-dot {
+            animation: typing 1.4s infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+        .scrollbar-thin::-webkit-scrollbar-track { background: #f1f5f9; }
+        .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1em 1em;
+            padding-right: 2.5rem;
+            appearance: none;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 p-4 md:p-8 font-sans">
+    <div class="max-w-4xl mx-auto bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100 flex flex-col" style="height: calc(100vh - 4rem);">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-white to-slate-50 border-b border-slate-200 p-5 md:p-6">
+            <div class="flex flex-col gap-4">
+                <!-- 상단: 타이틀과 주요 액션 -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center shadow-lg shadow-blue-100 rotate-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl md:text-2xl font-black text-slate-900">AI 투자 어드바이저</h1>
+                            <p class="text-slate-500 text-xs md:text-sm font-medium flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                                S&P 500 데이터 기반 맞춤 추천
+                            </p>
+                        </div>
+                    </div>
+                    <a href="/personality" class="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 px-4 py-2.5 rounded-xl text-white font-bold text-xs md:text-sm transition-all shadow-md shadow-blue-100 hover:shadow-lg">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        <span class="hidden md:inline">S-MBTI 진단</span>
+                        <span class="md:hidden">진단</span>
+                    </a>
+                </div>
+                
+                <!-- 하단: 설정 컨트롤 -->
+                <div class="flex flex-wrap items-center gap-2 md:gap-3">
+                    <!-- 환율 설정 -->
+                    <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                        <span class="text-xs text-slate-500">💱</span>
+                        <input type="number" id="exchange-rate" value="1450" min="1" step="1" 
+                            class="w-16 md:w-20 bg-transparent text-slate-900 font-bold text-xs md:text-sm text-right outline-none">
+                        <span class="text-xs text-slate-400">원/USD</span>
+                    </div>
+                    
+                    <!-- 성향 선택 -->
+                    <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all">
+                        <span class="text-xs text-slate-500">🎯</span>
+                        <select id="personality-type" class="bg-transparent text-slate-900 font-medium text-xs md:text-sm outline-none cursor-pointer min-w-[140px] md:min-w-[200px] focus:ring-0">
+                            <option value="">성향없음 (포괄적)</option>
+                            <option value="PSLD">PSLD - 완벽주의 선비 자산가</option>
+                            <option value="PSLG">PSLG - 신중한 미래 설계자</option>
+                            <option value="PSID">PSID - 따뜻한 배당 수집가</option>
+                            <option value="PSIG">PSIG - 낭만적인 가치 투자자</option>
+                            <option value="PVLD">PVLD - 강심장 배당 전략가</option>
+                            <option value="PVLG">PVLG - 냉철한 시스템 투자자</option>
+                            <option value="PVID">PVID - 직관적인 모험 자산가</option>
+                            <option value="PVIG">PVIG - 꿈을 쫓는 불도저</option>
+                            <option value="HSLD">HSLD - 기민한 실속파 분석가</option>
+                            <option value="HSLG">HSLG - 기회 포착 전략가</option>
+                            <option value="HSID">HSID - 유연한 방어 투자자</option>
+                            <option value="HSIG">HSIG - 감각적인 단기 파이터</option>
+                            <option value="HVLD">HVLD - 데이터 기반 승부사</option>
+                            <option value="HVLG">HVLG - 스피드 중시 전략가</option>
+                            <option value="HVID">HVID - 감각적인 서핑 투자자</option>
+                            <option value="HVIG">HVIG - 화끈한 트렌드 세터</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 데이터 토글 -->
+                    <label class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md cursor-pointer transition-all">
+                        <input type="checkbox" id="use-stock-data" checked class="sr-only">
+                        <div id="toggle-track" class="relative w-9 h-5 bg-slate-300 rounded-full transition-colors">
+                            <div id="toggle-thumb" class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200"></div>
+                        </div>
+                        <span class="text-xs md:text-sm font-medium text-slate-600 whitespace-nowrap">데이터 모드</span>
+                    </label>
+                    
+                    <!-- 새 대화 버튼 -->
+                    <button onclick="resetConversation()" class="flex items-center gap-1.5 bg-white hover:bg-blue-50 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-blue-300 text-slate-600 hover:text-blue-600 font-medium text-xs md:text-sm transition-all shadow-sm hover:shadow-md">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span class="hidden md:inline">새 대화</span>
+                        <span class="md:hidden">초기화</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 md:space-y-6 scrollbar-thin bg-gradient-to-b from-slate-50 to-white">
+            <!-- Welcome Message -->
+            <div class="flex gap-3 md:gap-4 animate-fadeIn">
+                <div class="w-9 h-9 md:w-10 md:h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl md:rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-blue-100">
+                    <svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+                <div class="flex-1 max-w-[85%]">
+                    <div class="bg-white rounded-2xl md:rounded-3xl rounded-tl-lg p-5 md:p-6 shadow-md border border-slate-100">
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900 mb-3">안녕하세요! 투자 어드바이저 AI입니다 👋</h3>
+                        <p class="text-slate-600 leading-relaxed mb-3 text-sm md:text-base">
+                            저는 <strong class="text-blue-600 font-semibold">종목 추천</strong>부터 <strong class="text-blue-600 font-semibold">투자 개념 설명</strong>, 
+                            <strong class="text-blue-600 font-semibold">시장 분석</strong>까지 다양한 투자 관련 질문에 답변해 드립니다.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed mb-4 text-sm md:text-base">
+                            S&P 500 데이터를 보유하고 있어 구체적인 종목 추천도 가능해요. 궁금한 것이 있으면 편하게 물어보세요!
+                        </p>
+                        <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-xl md:rounded-2xl p-3 md:p-4 mb-4">
+                            <p class="text-amber-700 text-xs md:text-sm font-medium flex items-center gap-2">
+                                <span>⚠️</span>
+                                <span>투자 결정은 개인의 책임이며, 이 정보는 참고용입니다.</span>
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="sendSuggestion('배당률 높은 안정적인 종목 추천해줘')" class="px-3 md:px-4 py-1.5 md:py-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-full text-xs md:text-sm font-medium text-slate-600 hover:text-blue-600 transition-all shadow-sm hover:shadow-md">💰 고배당 추천</button>
+                            <button onclick="sendSuggestion('PER이 뭐야? 쉽게 설명해줘')" class="px-3 md:px-4 py-1.5 md:py-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-full text-xs md:text-sm font-medium text-slate-600 hover:text-blue-600 transition-all shadow-sm hover:shadow-md">📚 PER 설명</button>
+                            <button onclick="sendSuggestion('IT 섹터 대형주 분석해줘')" class="px-3 md:px-4 py-1.5 md:py-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-full text-xs md:text-sm font-medium text-slate-600 hover:text-blue-600 transition-all shadow-sm hover:shadow-md">💻 IT 분석</button>
+                            <button onclick="sendSuggestion('초보자가 시작하기 좋은 투자 방법 알려줘')" class="px-3 md:px-4 py-1.5 md:py-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-full text-xs md:text-sm font-medium text-slate-600 hover:text-blue-600 transition-all shadow-sm hover:shadow-md">🌱 초보 가이드</button>
+                            <button onclick="sendSuggestion('분산 투자 포트폴리오 구성해줘')" class="px-3 md:px-4 py-1.5 md:py-2 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-full text-xs md:text-sm font-medium text-slate-600 hover:text-blue-600 transition-all shadow-sm hover:shadow-md">📊 포트폴리오</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading-indicator" class="hidden px-4 md:px-6 pb-4">
+            <div class="flex gap-3 md:gap-4">
+                <div class="w-9 h-9 md:w-10 md:h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl md:rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-blue-100 animate-pulse">
+                    <svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+                <div class="bg-white rounded-2xl md:rounded-3xl rounded-tl-lg px-5 md:px-6 py-3 md:py-4 shadow-md border border-slate-100">
+                    <div class="flex gap-1.5">
+                        <span class="w-2 h-2 md:w-2.5 md:h-2.5 bg-blue-600 rounded-full typing-dot"></span>
+                        <span class="w-2 h-2 md:w-2.5 md:h-2.5 bg-blue-600 rounded-full typing-dot"></span>
+                        <span class="w-2 h-2 md:w-2.5 md:h-2.5 bg-blue-600 rounded-full typing-dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="bg-gradient-to-r from-white to-slate-50 border-t border-slate-200 p-4 md:p-6 shadow-lg">
+            <form id="chat-form" onsubmit="sendMessage(event)" class="flex gap-3 md:gap-4">
+                <input 
+                    type="text" 
+                    id="chat-input" 
+                    placeholder="투자 성향이나 관심 분야를 알려주세요..."
+                    autocomplete="off"
+                    required
+                    class="flex-1 px-5 md:px-6 py-3 md:py-4 bg-white border-2 border-slate-200 rounded-xl md:rounded-2xl text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all font-medium text-sm md:text-base shadow-sm"
+                >
+                <button type="submit" id="send-button" 
+                    class="px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl md:rounded-2xl font-bold text-sm md:text-base transition-all shadow-md shadow-blue-100 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-blue-600 disabled:hover:to-blue-700">
+                    <span class="hidden md:inline">전송</span>
+                    <span class="md:hidden">✓</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto mt-4 md:mt-6 text-center px-4">
+        <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">
+            AI Investment Advisor | S&P 500 Data Analysis | 2026
+        </p>
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.origin;
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const chatForm = document.getElementById('chat-form');
+        const sendButton = document.getElementById('send-button');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const useStockDataToggle = document.getElementById('use-stock-data');
+        const exchangeRateInput = document.getElementById('exchange-rate');
+        const personalitySelect = document.getElementById('personality-type');
+        const toggleTrack = document.getElementById('toggle-track');
+        const toggleThumb = document.getElementById('toggle-thumb');
+        
+        // 토글 스위치 상태 업데이트 함수
+        function updateToggleState() {
+            if (useStockDataToggle.checked) {
+                toggleTrack.classList.remove('bg-slate-300');
+                toggleTrack.classList.add('bg-blue-600');
+                toggleThumb.style.transform = 'translateX(1.25rem)'; // 5 * 0.25rem = 1.25rem
+            } else {
+                toggleTrack.classList.remove('bg-blue-600');
+                toggleTrack.classList.add('bg-slate-300');
+                toggleThumb.style.transform = 'translateX(0)';
+            }
+        }
+        
+        // 초기 상태 설정
+        updateToggleState();
+        
+        // 체크박스 변경 시 토글 업데이트
+        useStockDataToggle.addEventListener('change', updateToggleState);
+
+        const VALID_PERSONALITY_CODES = ['PSLD','PSLG','PSID','PSIG','PVLD','PVLG','PVID','PVIG','HSLD','HSLG','HSID','HSIG','HVLD','HVLG','HVID','HVIG'];
+
+        function applyDiagnosedPersonality() {
+            const params = new URLSearchParams(window.location.search);
+            let code = params.get('personality');
+            if (code) code = String(code).trim();
+            if (!code && typeof localStorage !== 'undefined') {
+                try { code = (localStorage.getItem('smbti_personality') || '').trim(); } catch (e) {}
+            }
+            if (code && VALID_PERSONALITY_CODES.includes(code.toUpperCase())) {
+                code = code.toUpperCase();
+                personalitySelect.value = code;
+                try { localStorage.setItem('smbti_personality', code); } catch (e) {}
+                if (params.has('personality')) {
+                    const url = new URL(window.location.href);
+                    url.searchParams.delete('personality');
+                    window.history.replaceState({}, '', url.toString());
+                }
+            }
+        }
+
+        // DOM 준비 후 한 번 적용
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', applyDiagnosedPersonality);
+        } else {
+            applyDiagnosedPersonality();
+        }
+        // 다른 탭에서 진단 후 이 탭으로 돌아온 경우 storage 이벤트로 반영
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'smbti_personality' && e.newValue) {
+                const code = String(e.newValue).trim().toUpperCase();
+                if (VALID_PERSONALITY_CODES.includes(code)) personalitySelect.value = code;
+            }
+        });
+        
+        let sessionId = sessionStorage.getItem('chat_session_id');
+        if (!sessionId) {
+            sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            sessionStorage.setItem('chat_session_id', sessionId);
+        }
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function formatResponse(text) {
+            if (!text) return '';
+            
+            let formatted = text
+                .replace(/^### (.+)$/gm, '<h3 class="text-lg font-bold text-slate-900 mt-4 mb-2">$1</h3>')
+                .replace(/^## (.+)$/gm, '<h2 class="text-xl font-bold text-slate-900 mt-5 mb-3">$1</h2>')
+                .replace(/^# (.+)$/gm, '<h1 class="text-2xl font-bold text-slate-900 mt-6 mb-4">$1</h1>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong class="text-blue-600 font-bold">$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em class="text-slate-500 italic">$1</em>')
+                .replace(/`(.+?)`/g, '<code class="bg-slate-100 px-2 py-0.5 rounded text-sm font-mono text-slate-700">$1</code>')
+                .replace(/\b([A-Z]{1,5})\b(?=\s*[\(\|:]|\s+\()/g, '<span class="inline-block bg-emerald-500 text-white px-2 py-0.5 rounded text-sm font-bold">$1</span>')
+                .replace(/(\$[\d,.]+[BTM]?|\d+\.?\d*%)/g, '<span class="text-amber-600 font-semibold">$1</span>')
+                .replace(/⚠️(.+?)(?=\n|$)/g, '<div class="bg-amber-50 border border-amber-200 rounded-xl p-3 my-3 text-amber-700 text-sm">⚠️$1</div>')
+                .replace(/💡(.+?)(?=\n|$)/g, '<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 my-3 text-emerald-700 text-sm">💡$1</div>')
+                .replace(/ℹ️(.+?)(?=\n|$)/g, '<div class="bg-blue-50 border border-blue-200 rounded-xl p-3 my-3 text-blue-700 text-sm">ℹ️$1</div>')
+                .replace(/^> (.+)$/gm, '<blockquote class="border-l-4 border-blue-500 pl-4 my-3 text-slate-500 italic">$1</blockquote>')
+                .replace(/^---$/gm, '<hr class="border-slate-200 my-4">')
+                .replace(/^[\-\*] (.+)$/gm, '<li class="ml-4 text-slate-600">$1</li>')
+                .replace(/^\d+\. (.+)$/gm, '<li class="ml-4 text-slate-600">$1</li>')
+                .replace(/\n\n/g, '</p><p class="text-slate-600 leading-relaxed my-2">')
+                .replace(/\n/g, '<br>');
+            
+            formatted = formatted.replace(/(<li[^>]*>.*?<\/li>)(\s*<br>)*(<li)/g, '$1$3');
+            formatted = formatted.replace(/(<li[^>]*>.*?<\/li>)+/g, '<ul class="list-disc my-3 space-y-1">$&</ul>');
+            formatted = formatted.replace(/<\/blockquote>\s*<br>\s*<blockquote/g, '<br></blockquote><blockquote');
+            
+            return formatted;
+        }
+
+        function addMessage(content, isUser, dataUsed = false, stocksLoaded = 0, historyCount = 0, personalityType = null, personalityName = null) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex gap-4 animate-fadeIn';
+            
+            if (isUser) {
+                messageDiv.innerHTML = `
+                    <div class="flex-1"></div>
+                    <div class="max-w-[85%]">
+                        <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl md:rounded-3xl rounded-tr-lg px-5 md:px-6 py-3 md:py-4 shadow-lg shadow-blue-100">
+                            <p class="text-white font-medium text-sm md:text-base">${content}</p>
+                        </div>
+                        <p class="text-right text-xs text-slate-400 mt-1 mr-2">사용자</p>
+                    </div>
+                    <div class="w-9 h-9 md:w-10 md:h-10 bg-gradient-to-br from-slate-200 to-slate-300 rounded-xl md:rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-4 h-4 md:w-5 md:h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                `;
+            } else {
+                const formattedContent = formatResponse(content);
+                let badgeHtml = '';
+                
+                if (dataUsed) {
+                    badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-full text-xs font-semibold text-blue-700 shadow-sm">📊 데이터 기반 (${stocksLoaded}개 종목)</span>`;
+                } else {
+                    badgeHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-full text-xs font-semibold text-amber-700 shadow-sm">🧠 AI 추론 모드</span>`;
+                }
+                
+                if (historyCount > 0) {
+                    badgeHtml += `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-slate-50 to-slate-100 border border-slate-200 rounded-full text-xs font-semibold text-slate-600 shadow-sm">💬 대화 ${historyCount}회차</span>`;
+                }
+                if (personalityType && personalityName) {
+                    badgeHtml += `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-full text-xs font-semibold text-purple-700 shadow-sm">🎯 ${personalityName}</span>`;
+                }
+                
+                messageDiv.innerHTML = `
+                    <div class="w-9 h-9 md:w-10 md:h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl md:rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-blue-100">
+                        <svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1 max-w-[85%]">
+                        <div class="bg-white rounded-2xl md:rounded-3xl rounded-tl-lg p-5 md:p-6 shadow-md border border-slate-100">
+                            <div class="text-slate-700 leading-relaxed text-sm md:text-base">${formattedContent}</div>
+                        </div>
+                        <div class="flex items-center gap-2 mt-2 ml-2 flex-wrap">
+                            ${badgeHtml}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function addErrorMessage(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'flex gap-4 animate-fadeIn';
+            errorDiv.innerHTML = `
+                <div class="w-10 h-10 bg-red-500 rounded-2xl flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <div class="flex-1 max-w-[85%]">
+                    <div class="bg-red-50 border border-red-200 rounded-3xl rounded-tl-lg p-6">
+                        <p class="text-red-600 font-medium">오류: ${message}</p>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(errorDiv);
+            scrollToBottom();
+        }
+
+        function sendSuggestion(text) {
+            chatInput.value = text;
+            chatForm.dispatchEvent(new Event('submit'));
+        }
+
+        async function sendMessage(event) {
+            event.preventDefault();
+            
+            const userMessage = chatInput.value.trim();
+            if (!userMessage) return;
+
+            addMessage(userMessage, true);
+            chatInput.value = '';
+            chatInput.disabled = true;
+            sendButton.disabled = true;
+            
+            loadingIndicator.classList.remove('hidden');
+            scrollToBottom();
+
+            try {
+                const exchangeRate = parseFloat(exchangeRateInput.value) || 1450;
+                const personalityType = personalitySelect.value || null;
+                
+                const response = await fetch(`${API_BASE_URL}/api/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: userMessage,
+                        use_stock_data: useStockDataToggle.checked,
+                        exchange_rate: exchangeRate,
+                        session_id: sessionId,
+                        personality_type: personalityType
+                    })
+                });
+
+                const data = await response.json();
+                console.log('API Response:', data);
+
+                if (response.ok) {
+                    const aiMessage = data.response || data.message;
+                    if (aiMessage && aiMessage.trim()) {
+                        addMessage(aiMessage, false, data.data_used, data.stocks_loaded, data.history_count, data.personality_type, data.personality_name);
+                    } else {
+                        addErrorMessage('AI 응답이 비어있습니다.');
+                        console.error('Empty response:', data);
+                    }
+                } else {
+                    addErrorMessage(data.detail || '응답을 받는 중 오류가 발생했습니다.');
+                }
+            } catch (error) {
+                addErrorMessage(`연결 오류: ${error.message}`);
+            } finally {
+                loadingIndicator.classList.add('hidden');
+                chatInput.disabled = false;
+                sendButton.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                chatForm.dispatchEvent(new Event('submit'));
+            }
+        });
+
+        function resetConversation() {
+            sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            sessionStorage.setItem('chat_session_id', sessionId);
+            
+            const messages = chatMessages.querySelectorAll('.flex.gap-4');
+            messages.forEach((msg, index) => {
+                if (index > 0) msg.remove();
+            });
+            
+            console.log('New Session ID:', sessionId);
+            chatInput.focus();
+        }
+
+        chatInput.focus();
+        scrollToBottom();
+    </script>
+</body>
+</html>
