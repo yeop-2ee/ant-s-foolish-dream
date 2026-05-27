@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Ant's Foolish Dream — 화면 Flow Map</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #ebebeb; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
+
+    .canvas { padding: 60px; min-width: 2000px; }
+
+    .flowmap-title { margin-bottom: 52px; }
+    .flowmap-title h1 { font-size: 22px; font-weight: 800; color: #1a1a1a; margin-bottom: 6px; }
+    .flowmap-title p { font-size: 12px; color: #999; font-weight: 500; letter-spacing: 0.3px; }
+
+    .flow-row { display: flex; align-items: flex-start; margin-bottom: 72px; }
+    .row-label-col { width: 88px; padding-top: 46px; flex-shrink: 0; }
+    .row-label-col span { writing-mode: vertical-rl; font-size: 10px; font-weight: 700; color: #aaa; letter-spacing: 2px; text-transform: uppercase; }
+    .screens-row { display: flex; align-items: center; }
+
+    .artboard { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .artboard-name { font-size: 11px; font-weight: 700; color: #444; text-align: center; }
+    .artboard-route { font-size: 10px; color: #aaa; text-align: center; font-family: 'Menlo','Monaco',monospace; margin-top: 2px; }
+
+    /* Screen wrapper — 320×220 rendered at 960px scale(0.3333) */
+    .sw { width: 320px; height: 220px; overflow: hidden; border-radius: 10px; position: relative;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.07); background: #f8fafc; }
+    .si { width: 960px; transform: scale(0.3333); transform-origin: top left; position: absolute; top: 0; left: 0; }
+
+    .connector { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 10px; padding-top: 28px; gap: 4px; }
+    .connector-label { font-size: 9px; color: #ccc; white-space: nowrap; }
+  </style>
+</head>
+<body>
+<div class="canvas">
+
+  <div class="flowmap-title">
+    <h1>Ant's Foolish Dream — 화면 설계 Flow Map</h1>
+    <p>FastAPI · Azure OpenAI · S&P 500 · S-MBTI 16가지 투자 성향 진단 · 2026 클라우드 융합 해커톤</p>
+  </div>
+
+  <!-- ========================= ROW 1: MAIN CHAT + SMBTI FLOW ========================= -->
+  <div class="flow-row">
+    <div class="row-label-col"><span>S-MBTI 플로우</span></div>
+    <div class="screens-row">
+
+      <!-- ── Screen 1: Home / AI 투자 어드바이저 ── -->
+      <div class="artboard">
+        <span class="artboard-name">AI 투자 어드바이저</span>
+        <div class="sw">
+          <div class="si">
+            <div style="min-height:660px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px;">
+              <div style="width:100%;max-width:900px;background:white;border-radius:40px;box-shadow:0 25px 50px rgba(0,0,0,0.12);border:1px solid #e2e8f0;overflow:hidden;display:flex;flex-direction:column;height:640px;">
+
+                <!-- Header -->
+                <div style="background:linear-gradient(to right,#fff,#f8fafc);border-bottom:1px solid #e2e8f0;padding:20px 24px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                      <div style="width:48px;height:48px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(37,99,235,0.25);transform:rotate(3deg);">
+                        <svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                      </div>
+                      <div>
+                        <div style="font-size:20px;font-weight:900;color:#0f172a;letter-spacing:-0.5px;">AI 투자 어드바이저</div>
+                        <div style="font-size:13px;color:#64748b;font-weight:500;display:flex;align-items:center;gap:6px;margin-top:2px;">
+                          <span style="width:6px;height:6px;background:#10b981;border-radius:50%;display:inline-block;"></span>
+                          S&amp;P 500 데이터 기반 맞춤 추천
+                        </div>
+                      </div>
+                    </div>
+                    <a style="display:flex;align-items:center;gap:8px;background:linear-gradient(to right,#2563eb,#1d4ed8);color:white;font-weight:700;font-size:13px;padding:10px 18px;border-radius:14px;text-decoration:none;box-shadow:0 4px 12px rgba(37,99,235,0.25);">
+                      <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                      S-MBTI 진단
+                    </a>
+                  </div>
+                  <!-- Control Row -->
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:6px;background:white;padding:8px 14px;border-radius:14px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                      <span style="font-size:13px;">💱</span>
+                      <span style="font-size:13px;font-weight:700;color:#0f172a;">1450</span>
+                      <span style="font-size:11px;color:#94a3b8;">원/USD</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;background:white;padding:8px 14px;border-radius:14px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                      <span style="font-size:13px;">🎯</span>
+                      <span style="font-size:13px;font-weight:500;color:#0f172a;">성향없음 (포괄적)</span>
+                      <svg width="14" height="14" fill="none" stroke="#6b7280" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;background:white;padding:8px 14px;border-radius:14px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                      <div style="width:36px;height:20px;background:#2563eb;border-radius:9999px;position:relative;">
+                        <div style="position:absolute;right:3px;top:3px;width:14px;height:14px;background:white;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div>
+                      </div>
+                      <span style="font-size:13px;font-weight:500;color:#475569;">데이터 모드</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;background:white;padding:8px 14px;border-radius:14px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+                      <svg width="14" height="14" fill="none" stroke="#475569" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                      <span style="font-size:13px;font-weight:500;color:#475569;">새 대화</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Chat area -->
+                <div style="flex:1;overflow:hidden;padding:20px 24px;background:linear-gradient(to bottom,#f8fafc,white);display:flex;flex-direction:column;gap:0;">
+                  <!-- AI Welcome Message -->
+                  <div style="display:flex;gap:14px;align-items:flex-start;">
+                    <div style="width:40px;height:40px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(37,99,235,0.25);">
+                      <svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    </div>
+                    <div style="flex:1;max-width:85%;">
+                      <div style="background:white;border-radius:24px;border-top-left-radius:6px;padding:20px 24px;box-shadow:0 4px 12px rgba(0,0,0,0.06);border:1px solid #f1f5f9;">
+                        <div style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:10px;">안녕하세요! 투자 어드바이저 AI입니다 👋</div>
+                        <div style="font-size:14px;color:#475569;line-height:1.65;margin-bottom:10px;">저는 <strong style="color:#2563eb;">종목 추천</strong>부터 <strong style="color:#2563eb;">투자 개념 설명</strong>, <strong style="color:#2563eb;">시장 분석</strong>까지 다양한 투자 관련 질문에 답변해 드립니다.</div>
+                        <div style="background:linear-gradient(to right,#fffbeb,#fff7ed);border:1px solid #fde68a;border-radius:14px;padding:12px 16px;margin-bottom:14px;">
+                          <span style="font-size:12px;color:#92400e;font-weight:500;">⚠️ 투자 결정은 개인의 책임이며, 이 정보는 참고용입니다.</span>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                          <span style="padding:8px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9999px;font-size:12px;font-weight:500;color:#475569;">💰 고배당 추천</span>
+                          <span style="padding:8px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9999px;font-size:12px;font-weight:500;color:#475569;">📚 PER 설명</span>
+                          <span style="padding:8px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9999px;font-size:12px;font-weight:500;color:#475569;">💻 IT 분석</span>
+                          <span style="padding:8px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9999px;font-size:12px;font-weight:500;color:#475569;">🌱 초보 가이드</span>
+                          <span style="padding:8px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9999px;font-size:12px;font-weight:500;color:#475569;">📊 포트폴리오</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Input area -->
+                <div style="background:linear-gradient(to right,white,#f8fafc);border-top:1px solid #e2e8f0;padding:16px 24px;box-shadow:0 -4px 16px rgba(0,0,0,0.04);">
+                  <div style="display:flex;gap:12px;">
+                    <div style="flex:1;padding:14px 20px;background:white;border:2px solid #e2e8f0;border-radius:16px;font-size:14px;color:#94a3b8;font-weight:500;">투자 성향이나 관심 분야를 알려주세요...</div>
+                    <button style="padding:14px 28px;background:linear-gradient(to right,#2563eb,#1d4ed8);color:white;border-radius:16px;font-weight:700;font-size:14px;border:none;box-shadow:0 4px 12px rgba(37,99,235,0.25);">전송</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="artboard-route">/</span>
+      </div>
+
+      <div class="connector">
+        <svg width="42" height="18" viewBox="0 0 42 18" fill="none"><line x1="0" y1="9" x2="32" y2="9" stroke="#bbb" stroke-width="1.5"/><polyline points="26,4 34,9 26,14" stroke="#bbb" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="connector-label">S-MBTI 진단 클릭</span>
+      </div>
+
+      <!-- ── Screen 2: S-MBTI 인트로 ── -->
+      <div class="artboard">
+        <span class="artboard-name">S-MBTI 인트로</span>
+        <div class="sw">
+          <div class="si">
+            <div style="min-height:660px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;">
+              <div style="width:100%;max-width:680px;background:white;border-radius:40px;box-shadow:0 25px 50px rgba(0,0,0,0.12);border:1px solid #e2e8f0;overflow:hidden;padding:64px 48px;text-align:center;">
+                <!-- Icon -->
+                <div style="width:96px;height:96px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 32px;transform:rotate(6deg);box-shadow:0 16px 32px rgba(37,99,235,0.3);">
+                  <svg width="48" height="48" fill="none" stroke="white" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                </div>
+                <!-- Title -->
+                <div style="margin-bottom:24px;">
+                  <h1 style="font-size:36px;font-weight:900;color:#0f172a;line-height:1.2;margin-bottom:16px;">나의 미국 주식<br/><span style="color:#2563eb;">S-MBTI 16가지 진단</span></h1>
+                  <p style="font-size:16px;color:#64748b;font-weight:500;line-height:1.7;">나의 투자 인격을 상징하는 캐릭터와 함께<br/>2026년 최적의 포트폴리오를 확인하세요.</p>
+                </div>
+                <!-- CTA Button -->
+                <button style="width:100%;padding:22px 32px;background:linear-gradient(to right,#2563eb,#1d4ed8);color:white;border-radius:24px;font-weight:700;font-size:18px;border:none;box-shadow:0 12px 24px rgba(37,99,235,0.3);margin-bottom:20px;">
+                  내 캐릭터 찾으러 가기
+                </button>
+                <!-- Back link -->
+                <a style="font-size:14px;color:#94a3b8;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:500;">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                  AI 투자 어드바이저로 돌아가기
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="artboard-route">/personality</span>
+      </div>
+
+      <div class="connector">
+        <svg width="42" height="18" viewBox="0 0 42 18" fill="none"><line x1="0" y1="9" x2="32" y2="9" stroke="#bbb" stroke-width="1.5"/><polyline points="26,4 34,9 26,14" stroke="#bbb" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="connector-label">시작 버튼 클릭</span>
+      </div>
+
+      <!-- ── Screen 3: S-MBTI 퀴즈 ── -->
+      <div class="artboard">
+        <span class="artboard-name">S-MBTI 퀴즈</span>
+        <div class="sw">
+          <div class="si">
+            <div style="min-height:660px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;">
+              <div style="width:100%;max-width:680px;background:white;border-radius:40px;box-shadow:0 25px 50px rgba(0,0,0,0.12);border:1px solid #e2e8f0;overflow:hidden;padding:48px;">
+
+                <!-- Progress section -->
+                <div style="margin-bottom:40px;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;">
+                    <span style="font-size:11px;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.1em;">내 데이터 분석 중...</span>
+                    <span style="font-size:13px;font-weight:700;color:#2563eb;">3 / 10</span>
+                  </div>
+                  <div style="height:8px;background:#f1f5f9;border-radius:9999px;overflow:hidden;">
+                    <div style="width:30%;height:100%;background:#2563eb;border-radius:9999px;"></div>
+                  </div>
+                </div>
+
+                <!-- Question -->
+                <div style="min-height:160px;display:flex;flex-direction:column;justify-content:center;gap:12px;margin-bottom:36px;">
+                  <div style="display:flex;align-items:center;gap:8px;color:#2563eb;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.05em;">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    Indicator: <span style="background:#eff6ff;color:#2563eb;padding:2px 10px;border-radius:6px;font-size:11px;">DG</span>
+                  </div>
+                  <h2 style="font-size:22px;font-weight:700;color:#1e293b;line-height:1.4;">용돈처럼 정기적으로 들어오는 돈(배당)이 좋은가요, 아니면 나중에 크게 한 번에 버는 게 좋은가요?</h2>
+                </div>
+
+                <!-- Options -->
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                  <button style="padding:20px 24px;text-align:left;border:2px solid #e2e8f0;border-radius:24px;font-weight:700;font-size:15px;color:#475569;background:white;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+                    <span>매달 통장에 찍히는 소소한 배당금 (D)</span>
+                    <svg width="18" height="18" fill="none" stroke="#cbd5e1" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <button style="padding:20px 24px;text-align:left;border:2px solid #e2e8f0;border-radius:24px;font-weight:700;font-size:15px;color:#475569;background:white;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+                    <span>당장은 없어도 나중에 2배 오를 수익 (G)</span>
+                    <svg width="18" height="18" fill="none" stroke="#cbd5e1" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="artboard-route">/personality (퀴즈)</span>
+      </div>
+
+      <div class="connector">
+        <svg width="42" height="18" viewBox="0 0 42 18" fill="none"><line x1="0" y1="9" x2="32" y2="9" stroke="#bbb" stroke-width="1.5"/><polyline points="26,4 34,9 26,14" stroke="#bbb" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="connector-label">10문항 완료</span>
+      </div>
+
+      <!-- ── Screen 4: S-MBTI 결과 ── -->
+      <div class="artboard">
+        <span class="artboard-name">S-MBTI 결과</span>
+        <div class="sw">
+          <div class="si">
+            <div style="min-height:660px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:flex-start;justify-content:center;padding:20px;">
+              <div style="width:100%;max-width:680px;background:white;border-radius:40px;box-shadow:0 25px 50px rgba(0,0,0,0.12);border:1px solid #e2e8f0;overflow:hidden;padding:40px 48px;">
+
+                <!-- MBTI Code badge -->
+                <div style="text-align:center;margin-bottom:20px;">
+                  <span style="display:inline-block;padding:8px 20px;background:linear-gradient(to right,#2563eb,#1d4ed8);color:white;border-radius:9999px;font-size:12px;font-weight:900;letter-spacing:0.1em;box-shadow:0 4px 12px rgba(37,99,235,0.3);">
+                    MBTI CODE: <span style="background:rgba(255,255,255,0.2);padding:2px 10px;border-radius:9999px;">PSLD</span>
+                  </span>
+                </div>
+
+                <!-- Character image -->
+                <div style="position:relative;width:180px;margin:0 auto 30px;">
+                  <div style="width:180px;height:240px;border-radius:24px;background:#f1f5f9;border:4px solid #e2e8f0;box-shadow:0 16px 32px rgba(0,0,0,0.12);display:flex;align-items:center;justify-content:center;">
+                    <div style="text-align:center;">
+                      <div style="font-size:64px;margin-bottom:8px;">🧑‍💼</div>
+                      <div style="font-size:13px;color:#94a3b8;font-weight:600;">PSLD</div>
+                    </div>
+                  </div>
+                  <div style="position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:white;padding:8px 24px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);border:1px solid #f1f5f9;white-space:nowrap;">
+                    <span style="font-size:16px;font-weight:900;color:#0f172a;">완벽주의 선비 자산가</span>
+                  </div>
+                </div>
+
+                <!-- Description -->
+                <p style="text-align:center;font-size:15px;color:#64748b;font-weight:600;font-style:italic;line-height:1.6;margin-top:24px;margin-bottom:20px;">"안정성과 데이터를 중시하는 장기 배당 투자자"</p>
+
+                <!-- Score bars -->
+                <div style="background:#f8fafc;border-radius:28px;padding:24px;border:1px solid #e2e8f0;margin-bottom:18px;">
+                  <div style="font-size:16px;font-weight:700;color:#1e293b;margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+                    <svg width="18" height="18" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                    성향 분석 상세 리포트
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:13px;font-weight:700;color:#374151;">투자 기간 (인내심)</span><span style="font-size:16px;font-weight:900;color:#0f172a;">75%</span></div>
+                      <div style="height:20px;background:white;border-radius:9999px;border:1px solid #e2e8f0;overflow:hidden;">
+                        <div style="width:75%;height:100%;background:#3b82f6;border-radius:9999px;"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:13px;font-weight:700;color:#374151;">위험 감수 (대범함)</span><span style="font-size:16px;font-weight:900;color:#0f172a;">30%</span></div>
+                      <div style="height:20px;background:white;border-radius:9999px;border:1px solid #e2e8f0;overflow:hidden;">
+                        <div style="width:30%;height:100%;background:#ef4444;border-radius:9999px;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action buttons -->
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <a style="display:block;width:100%;padding:20px;background:linear-gradient(to right,#2563eb,#1d4ed8);color:white;text-align:center;border-radius:24px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 8px 20px rgba(37,99,235,0.3);">
+                    AI 어드바이저와 상담하기 →
+                  </a>
+                  <button style="width:100%;padding:20px;font-weight:700;color:#94a3b8;background:#f8fafc;border:1px solid #e2e8f0;border-radius:24px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    처음부터 다시 하기
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="artboard-route">/personality (결과)</span>
+      </div>
+
+    </div>
+  </div><!-- /row 1 -->
+
+  <!-- Down arrow: 결과 → 홈 (with personality) -->
+  <div style="margin-left:88px;margin-bottom:16px;display:flex;align-items:flex-start;">
+    <div style="display:flex;flex-direction:column;align-items:center;margin-left:160px;">
+      <div style="width:2px;height:36px;background:#ccc;"></div>
+      <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #ccc;"></div>
+      <div style="font-size:9px;color:#ccc;margin-top:4px;">무료로 시작 / 로그인</div>
+    </div>
+  </div>
+
+  <!-- ========================= ROW 2: ANALYSIS TOOLS ========================= -->
+  <div class="flow-row">
+    <div class="row-label-col"><span>분석 도구</span></div>
+    <div class="screens-row">
+
+      <!-- ── Screen 5: 데이터 비교 분석 (fact.html) ── -->
+      <div class="artboard">
+        <span class="artboard-name">데이터 비교 분석</span>
+        <div class="sw">
+          <div class="si">
+            <div style="min-height:660px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:20px;display:flex;flex-direction:column;gap:16px;">
+
+              <!-- Header card -->
+              <div style="background:linear-gradient(to right,white,#f8fafc);border-radius:32px;box-shadow:0 8px 24px rgba(0,0,0,0.06);border:1px solid #e2e8f0;padding:24px 32px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <div style="display:flex;align-items:center;gap:16px;">
+                    <div style="width:56px;height:56px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(37,99,235,0.25);transform:rotate(3deg);">
+                      <svg width="28" height="28" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <div>
+                      <div style="font-size:24px;font-weight:900;color:#0f172a;">데이터 비교 분석</div>
+                      <div style="font-size:13px;color:#64748b;font-weight:500;display:flex;align-items:center;gap:6px;margin-top:2px;">
+                        <span style="width:6px;height:6px;background:#10b981;border-radius:50%;display:inline-block;"></span>
+                        실시간 업데이트
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:10px;">
+                    <button style="padding:10px 18px;background:linear-gradient(to right,#2563eb,#1d4ed8);color:white;border-radius:14px;font-weight:700;font-size:13px;border:none;box-shadow:0 4px 10px rgba(37,99,235,0.25);">🔄 새로고침</button>
+                    <a style="padding:10px 18px;background:white;border:1px solid #e2e8f0;color:#475569;border-radius:14px;font-size:13px;font-weight:500;text-decoration:none;">← 홈으로</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Summary stat cards -->
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+                <div style="background:white;border-radius:20px;border:1px solid #e2e8f0;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+                  <div style="font-size:22px;font-weight:900;color:#10b981;margin-bottom:4px;">+1.8%</div>
+                  <div style="font-size:11px;color:#94a3b8;font-weight:500;">시장 평균 변화</div>
+                </div>
+                <div style="background:white;border-radius:20px;border:1px solid #e2e8f0;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+                  <div style="font-size:22px;font-weight:900;color:#0f172a;margin-bottom:4px;">503</div>
+                  <div style="font-size:11px;color:#94a3b8;font-weight:500;">분석 종목 수</div>
+                </div>
+                <div style="background:white;border-radius:20px;border:1px solid #e2e8f0;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+                  <div style="font-size:22px;font-weight:900;color:#2563eb;margin-bottom:4px;">68%</div>
+                  <div style="font-size:11px;color:#94a3b8;font-weight:500;">상승 종목 비율</div>
+                </div>
+                <div style="background:white;border-radius:20px;border:1px solid #e2e8f0;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+                  <div style="font-size:22px;font-weight:900;color:#0f172a;margin-bottom:4px;">11</div>
+                  <div style="font-size:11px;color:#94a3b8;font-weight:500;">섹터 수</div>
+                </div>
+              </div>
+
+              <!-- Sector Analysis -->
+              <div style="background:white;border-radius:28px;border:1px solid #e2e8f0;padding:24px 28px;box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+                <div style="font-size:18px;font-weight:700;color:#0f172a;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+                  <svg width="18" height="18" fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                  섹터별 분석
+                </div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:10px;height:10px;background:#3b82f6;border-radius:50%;display:inline-block;"></span>
+                      <span style="font-size:14px;font-weight:600;color:#374151;">Technology</span>
+                    </div>
+                    <span style="font-size:14px;font-weight:700;color:#10b981;">+3.2%</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:10px;height:10px;background:#10b981;border-radius:50%;display:inline-block;"></span>
+                      <span style="font-size:14px;font-weight:600;color:#374151;">Healthcare</span>
+                    </div>
+                    <span style="font-size:14px;font-weight:700;color:#10b981;">+1.8%</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:10px;height:10px;background:#f59e0b;border-radius:50%;display:inline-block;"></span>
+                      <span style="font-size:14px;font-weight:600;color:#374151;">Consumer Disc.</span>
+                    </div>
+                    <span style="font-size:14px;font-weight:700;color:#10b981;">+0.9%</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:10px;height:10px;background:#8b5cf6;border-radius:50%;display:inline-block;"></span>
+                      <span style="font-size:14px;font-weight:600;color:#374151;">Financials</span>
+                    </div>
+                    <span style="font-size:14px;font-weight:700;color:#ef4444;">-0.5%</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:12px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="width:10px;height:10px;background:#ef4444;border-radius:50%;display:inline-block;"></span>
+                      <span style="font-size:14px;font-weight:600;color:#374151;">Energy</span>
+                    </div>
+                    <span style="font-size:14px;font-weight:700;color:#ef4444;">-1.2%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Top stocks + Market cap -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <!-- Top stocks -->
+                <div style="background:white;border-radius:28px;border:1px solid #e2e8f0;padding:22px 24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+                  <div style="font-size:16px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+                    <svg width="16" height="16" fill="none" stroke="#10b981" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    상위 종목 (시가총액)
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:14px;font-weight:700;color:#0f172a;">NVDA</span>
+                      <span style="font-size:13px;font-weight:600;color:#10b981;">+7.2%</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:14px;font-weight:700;color:#0f172a;">META</span>
+                      <span style="font-size:13px;font-weight:600;color:#10b981;">+4.8%</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:14px;font-weight:700;color:#0f172a;">AMZN</span>
+                      <span style="font-size:13px;font-weight:600;color:#10b981;">+3.1%</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:14px;font-weight:700;color:#0f172a;">TSLA</span>
+                      <span style="font-size:13px;font-weight:600;color:#ef4444;">-3.4%</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- Market cap distribution -->
+                <div style="background:white;border-radius:28px;border:1px solid #e2e8f0;padding:22px 24px;box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+                  <div style="font-size:16px;font-weight:700;color:#0f172a;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+                    <svg width="16" height="16" fill="none" stroke="#f59e0b" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    시가총액 분포
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;color:#64748b;font-weight:500;"><span>대형주</span><span>62%</span></div>
+                      <div style="height:10px;background:#f1f5f9;border-radius:9999px;overflow:hidden;"><div style="width:62%;height:100%;background:linear-gradient(to right,#bfdbfe,#2563eb);border-radius:9999px;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;color:#64748b;font-weight:500;"><span>중형주</span><span>28%</span></div>
+                      <div style="height:10px;background:#f1f5f9;border-radius:9999px;overflow:hidden;"><div style="width:28%;height:100%;background:linear-gradient(to right,#bfdbfe,#3b82f6);border-radius:9999px;"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;color:#64748b;font-weight:500;"><span>소형주</span><span>10%</span></div>
+                      <div style="height:10px;background:#f1f5f9;border-radius:9999px;overflow:hidden;"><div style="width:10%;height:100%;background:linear-gradient(to right,#bfdbfe,#60a5fa);border-radius:9999px;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <span class="artboard-route">/fact</span>
+      </div>
+
+      <div class="connector">
+        <svg width="42" height="18" viewBox="0 0 42 18" fill="none"><line x1="0" y1="9" x2="32" y2="9" stroke="#bbb" stroke-width="1.5"/><polyline points="26,4 34,9 26,14" stroke="#bbb" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="connector-label">ML 대시보드 이동</span>
+      </div>
+
+      <!-- ── Screen 6: ML 대시보드 (details.html) ── -->
+      <div class="artboard">
+        <span class="artboard-name">ML 대시보드</span>
+        <div class="sw">
+          <div class="si">
+            <div style="min-height:660px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;padding:24px;display:flex;flex-direction:column;gap:18px;">
+
+              <!-- Header -->
+              <div style="text-align:center;color:white;">
+                <div style="font-size:36px;font-weight:700;margin-bottom:8px;">🤖 모델 성능 테스트</div>
+                <div style="font-size:15px;opacity:0.9;">ML Dashboard — Azure Machine Learning &amp; Local Models</div>
+              </div>
+
+              <!-- Nav bar -->
+              <div style="text-align:center;">
+                <a style="display:inline-block;padding:10px 20px;color:white;text-decoration:none;background:rgba(255,255,255,0.15);border-radius:10px;margin:0 8px;font-size:13px;font-weight:500;">홈</a>
+                <a style="display:inline-block;padding:10px 20px;color:white;text-decoration:none;background:rgba(255,255,255,0.35);border-radius:10px;margin:0 8px;font-size:13px;font-weight:700;">ML 대시보드</a>
+                <a style="display:inline-block;padding:10px 20px;color:white;text-decoration:none;background:rgba(255,255,255,0.15);border-radius:10px;margin:0 8px;font-size:13px;font-weight:500;">Fact Check</a>
+              </div>
+
+              <!-- White content card -->
+              <div style="background:white;border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.2);flex:1;">
+
+                <!-- Registered Models -->
+                <div style="margin-bottom:28px;">
+                  <h2 style="color:#667eea;font-size:18px;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #e0e0e0;">등록된 모델</h2>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+                    <div style="background:#f8f9fa;border:2px solid #e0e0e0;border-radius:10px;padding:18px;">
+                      <div style="color:#667eea;font-size:14px;font-weight:700;margin-bottom:10px;">RandomForest</div>
+                      <div style="font-size:12px;color:#666;margin-bottom:8px;">v2.1 · 1,200 샘플</div>
+                      <div style="height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden;margin-bottom:6px;"><div style="width:87%;height:100%;background:#4caf50;border-radius:4px;"></div></div>
+                      <div style="font-size:13px;font-weight:600;color:#4caf50;">87% 정확도</div>
+                    </div>
+                    <div style="background:#f8f9fa;border:2px solid #e0e0e0;border-radius:10px;padding:18px;">
+                      <div style="color:#667eea;font-size:14px;font-weight:700;margin-bottom:10px;">GradientBoosting</div>
+                      <div style="font-size:12px;color:#666;margin-bottom:8px;">v1.3 · 800 샘플</div>
+                      <div style="height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden;margin-bottom:6px;"><div style="width:82%;height:100%;background:#2196F3;border-radius:4px;"></div></div>
+                      <div style="font-size:13px;font-weight:600;color:#2196F3;">82% 정확도</div>
+                    </div>
+                    <div style="background:#f8f9fa;border:2px solid #e0e0e0;border-radius:10px;padding:18px;">
+                      <div style="color:#667eea;font-size:14px;font-weight:700;margin-bottom:10px;">LinearRegression</div>
+                      <div style="font-size:12px;color:#666;margin-bottom:8px;">v1.0 · 500 샘플</div>
+                      <div style="height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden;margin-bottom:6px;"><div style="width:74%;height:100%;background:#ff9800;border-radius:4px;"></div></div>
+                      <div style="font-size:13px;font-weight:600;color:#ff9800;">74% 정확도</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Prediction Test -->
+                <div style="margin-bottom:24px;">
+                  <h2 style="color:#667eea;font-size:18px;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e0e0e0;">예측 테스트</h2>
+                  <div style="background:#f8f9fa;padding:18px;border-radius:10px;display:flex;align-items:center;gap:14px;">
+                    <div style="flex:1;padding:10px 16px;background:white;border:1px solid #e0e0e0;border-radius:8px;font-size:13px;color:#999;">티커 입력 (예: AAPL)</div>
+                    <div style="padding:10px 16px;background:white;border:1px solid #e0e0e0;border-radius:8px;font-size:13px;color:#333;display:flex;align-items:center;gap:8px;">RandomForest <svg width="12" height="12" fill="none" stroke="#666" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+                    <button style="padding:10px 20px;background:#667eea;color:white;border-radius:8px;border:none;font-size:13px;font-weight:600;">예측 실행</button>
+                  </div>
+                  <div style="background:#f0fff4;border:1px solid #bbf7d0;border-radius:10px;padding:16px;margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;">
+                    <div><div style="font-size:22px;font-weight:700;color:#10b981;">+12.3%</div><div style="font-size:11px;color:#6b7280;">3개월 예상 수익률</div></div>
+                    <div><div style="font-size:22px;font-weight:700;color:#2563eb;">87%</div><div style="font-size:11px;color:#6b7280;">예측 신뢰도</div></div>
+                    <div><div style="font-size:22px;font-weight:700;color:#10b981;">매수</div><div style="font-size:11px;color:#6b7280;">추천 행동</div></div>
+                  </div>
+                </div>
+
+                <!-- Performance Chart -->
+                <div>
+                  <h2 style="color:#667eea;font-size:18px;font-weight:700;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e0e0e0;">모델 성능 비교</h2>
+                  <div style="display:flex;gap:10px;align-items:flex-end;height:80px;">
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;">
+                      <div style="width:100%;height:72px;background:#10b981;border-radius:6px 6px 0 0;"></div>
+                      <div style="font-size:11px;font-weight:600;color:#666;">RF</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;">
+                      <div style="width:100%;height:64px;background:#3b82f6;border-radius:6px 6px 0 0;"></div>
+                      <div style="font-size:11px;font-weight:600;color:#666;">GB</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;">
+                      <div style="width:100%;height:54px;background:#f59e0b;border-radius:6px 6px 0 0;"></div>
+                      <div style="font-size:11px;font-weight:600;color:#666;">LR</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="artboard-route">/details</span>
+      </div>
+
+    </div>
+  </div><!-- /row 2 -->
+
+  <!-- ========================= ROW 3: ADDITIONAL PAGES ========================= -->
+  <div class="flow-row">
+    <div class="row-label-col"><span>추가 페이지</span></div>
+    <div class="screens-row">
+
+      <!-- ── Screen 7: 포트폴리오 (portfolio.html) ── -->
+      <div class="artboard">
+        <span class="artboard-name">포트폴리오</span>
+        <div class="sw">
+          <div class="si">
+            <div style="min-height:660px;background:#080f1e;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:32px;position:relative;overflow:hidden;">
+              <!-- BG grid overlay -->
+              <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(37,99,235,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;"></div>
+
+              <!-- Hero -->
+              <div style="text-align:center;margin-bottom:32px;position:relative;z-index:1;">
+                <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.15);border:1px solid rgba(37,99,235,0.4);border-radius:100px;padding:6px 18px;font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:20px;">
+                  <span style="width:6px;height:6px;border-radius:50%;background:#3b82f6;display:inline-block;"></span>
+                  Portfolio Project · 2026
+                </div>
+                <div style="font-size:48px;font-weight:900;line-height:1.1;letter-spacing:-1.5px;color:white;margin-bottom:14px;">Ant's <span style="background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Foolish Dream</span></div>
+                <div style="font-size:15px;color:#94a3b8;line-height:1.7;max-width:480px;margin:0 auto 24px;">
+                  Azure OpenAI 기반 미국 주식 투자 성향 분석 서비스.<br/>S-MBTI 16유형으로 나만의 투자 캐릭터를 진단.
+                </div>
+                <!-- Chips -->
+                <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;">
+                  <span style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:100px;font-size:11px;font-weight:600;background:rgba(37,99,235,0.12);border:1px solid rgba(37,99,235,0.35);color:#93c5fd;">FastAPI</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:100px;font-size:11px;font-weight:600;background:rgba(37,99,235,0.12);border:1px solid rgba(37,99,235,0.35);color:#93c5fd;">Python</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:100px;font-size:11px;font-weight:600;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.35);color:#c4b5fd;">Azure OpenAI</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:100px;font-size:11px;font-weight:600;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);color:#6ee7b7;">scikit-learn</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:100px;font-size:11px;font-weight:600;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#fcd34d;">S&amp;P 500 Data</span>
+                </div>
+              </div>
+
+              <!-- User Flow mini -->
+              <div style="position:relative;z-index:1;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:24px;">
+                <div style="text-align:center;background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.5);border-radius:12px;padding:12px 16px;">
+                  <div style="font-size:18px;margin-bottom:4px;">🏠</div>
+                  <div style="font-size:11px;font-weight:700;color:white;">AI 투자 어드바이저</div>
+                  <div style="font-size:9px;color:#94a3b8;font-family:monospace;">/</div>
+                </div>
+                <div style="color:#94a3b8;font-size:16px;">→</div>
+                <div style="text-align:center;background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.5);border-radius:12px;padding:12px 16px;">
+                  <div style="font-size:18px;margin-bottom:4px;">🧬</div>
+                  <div style="font-size:11px;font-weight:700;color:white;">S-MBTI 진단</div>
+                  <div style="font-size:9px;color:#94a3b8;font-family:monospace;">/personality</div>
+                </div>
+                <div style="color:#94a3b8;font-size:16px;">→</div>
+                <div style="text-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 16px;">
+                  <div style="font-size:18px;margin-bottom:4px;">📊</div>
+                  <div style="font-size:11px;font-weight:700;color:white;">Fact Check</div>
+                  <div style="font-size:9px;color:#94a3b8;font-family:monospace;">/fact</div>
+                </div>
+                <div style="color:#94a3b8;font-size:16px;">+</div>
+                <div style="text-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 16px;">
+                  <div style="font-size:18px;margin-bottom:4px;">🤖</div>
+                  <div style="font-size:11px;font-weight:700;color:white;">ML Dashboard</div>
+                  <div style="font-size:9px;color:#94a3b8;font-family:monospace;">/details</div>
+                </div>
+              </div>
+
+              <!-- Screen previews (screens 1+2 mini) -->
+              <div style="position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <!-- Chat preview -->
+                <div style="background:#0d1a2e;border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;">
+                  <div style="background:#1a2540;border-bottom:1px solid rgba(255,255,255,0.08);padding:8px 12px;display:flex;align-items:center;gap:6px;">
+                    <div style="width:8px;height:8px;border-radius:50%;background:#ff5f57;"></div>
+                    <div style="width:8px;height:8px;border-radius:50%;background:#febc2e;"></div>
+                    <div style="width:8px;height:8px;border-radius:50%;background:#28c840;"></div>
+                    <div style="flex:1;background:rgba(255,255,255,0.05);border-radius:4px;padding:3px 10px;font-size:9px;color:#94a3b8;text-align:center;font-family:monospace;">localhost:8000 /</div>
+                  </div>
+                  <div style="background:#f8fafc;padding:12px;">
+                    <div style="background:white;border-radius:12px;border:1px solid #e2e8f0;padding:12px;box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                        <div style="width:28px;height:28px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                          <svg width="12" height="12" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        </div>
+                        <div style="font-size:11px;font-weight:900;color:#0f172a;">AI 투자 어드바이저</div>
+                      </div>
+                      <div style="background:#eff6ff;border-radius:10px;padding:8px 10px;font-size:10px;color:#1d4ed8;font-weight:600;margin-bottom:6px;">🔥 HVID형을 위한 AI 반도체 추천<br/><span style="color:#065f46;background:#ecfdf5;border-radius:3px;padding:1px 5px;font-size:9px;">NVDA</span> <span style="color:#065f46;background:#ecfdf5;border-radius:3px;padding:1px 5px;font-size:9px;">AMD</span> <span style="color:#065f46;background:#ecfdf5;border-radius:3px;padding:1px 5px;font-size:9px;">AVGO</span></div>
+                      <div style="background:linear-gradient(to right,#2563eb,#1d4ed8);border-radius:8px;padding:6px 10px;font-size:9px;font-weight:700;color:white;text-align:center;">투자 성향이나 관심 분야를 알려주세요...</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- MBTI preview -->
+                <div style="background:#0d1a2e;border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;">
+                  <div style="background:#1a2540;border-bottom:1px solid rgba(255,255,255,0.08);padding:8px 12px;display:flex;align-items:center;gap:6px;">
+                    <div style="width:8px;height:8px;border-radius:50%;background:#ff5f57;"></div>
+                    <div style="width:8px;height:8px;border-radius:50%;background:#febc2e;"></div>
+                    <div style="width:8px;height:8px;border-radius:50%;background:#28c840;"></div>
+                    <div style="flex:1;background:rgba(255,255,255,0.05);border-radius:4px;padding:3px 10px;font-size:9px;color:#94a3b8;text-align:center;font-family:monospace;">localhost:8000 /personality</div>
+                  </div>
+                  <div style="background:#f8fafc;padding:12px;text-align:center;">
+                    <div style="display:inline-block;background:linear-gradient(to right,#2563eb,#1d4ed8);color:white;border-radius:100px;padding:3px 12px;font-size:9px;font-weight:900;letter-spacing:1px;margin-bottom:8px;">MBTI CODE: HVID</div>
+                    <div style="width:80px;height:100px;background:linear-gradient(135deg,#dbeafe,#ede9fe);border-radius:12px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:36px;border:2px solid #e2e8f0;">🦅</div>
+                    <div style="font-size:11px;font-weight:900;color:#0f172a;margin-bottom:4px;">감각적인 서핑 투자자</div>
+                    <div style="font-size:9px;color:#64748b;font-style:italic;">"시장의 파도를 타며 기회를 잡는 투자자"</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="artboard-route">/portfolio</span>
+      </div>
+
+      <div class="connector">
+        <svg width="42" height="18" viewBox="0 0 42 18" fill="none"><line x1="0" y1="9" x2="32" y2="9" stroke="#bbb" stroke-width="1.5"/><polyline points="26,4 34,9 26,14" stroke="#bbb" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="connector-label">디자인 스펙 이동</span>
+      </div>
+
+      <!-- ── Screen 8: 디자인 스펙 (design-spec.html) ── -->
+      <div class="artboard">
+        <span class="artboard-name">디자인 스펙</span>
+        <div class="sw">
+          <div class="si">
+            <div style="min-height:660px;background:#f8f9fa;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;">
+
+              <!-- Top nav bar -->
+              <div style="background:white;border-bottom:1px solid #e5e7eb;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:28px;height:28px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                    <svg width="14" height="14" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                  </div>
+                  <div style="font-size:13px;font-weight:900;color:#0f172a;">Ant's Foolish Dream</div>
+                  <span style="background:#eff6ff;color:#2563eb;border-radius:100px;padding:2px 10px;font-size:10px;font-weight:700;">Design Spec</span>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <div style="padding:5px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:10px;color:#475569;font-weight:600;">화면 1</div>
+                  <div style="padding:5px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:10px;color:#475569;font-weight:600;">화면 2</div>
+                  <div style="padding:5px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:10px;color:#475569;font-weight:600;">화면 3</div>
+                  <div style="padding:5px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:10px;color:#475569;font-weight:600;">화면 4</div>
+                </div>
+              </div>
+
+              <!-- Screen header -->
+              <div style="padding:20px 24px;background:white;border-bottom:1px solid #e5e7eb;">
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                  <div style="width:36px;height:36px;background:linear-gradient(135deg,#2563eb,#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:white;flex-shrink:0;">1</div>
+                  <div>
+                    <div style="font-size:16px;font-weight:900;color:#0f172a;margin-bottom:4px;">AI 투자 어드바이저</div>
+                    <div style="font-size:11px;color:#64748b;font-family:monospace;margin-bottom:8px;">GET /</div>
+                    <div style="display:flex;gap:6px;">
+                      <span style="padding:3px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:100px;font-size:10px;color:#1d4ed8;font-weight:600;">AI 채팅</span>
+                      <span style="padding:3px 10px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:100px;font-size:10px;color:#6d28d9;font-weight:600;">16가지 성향 필터</span>
+                      <span style="padding:3px 10px;background:#fefce8;border:1px solid #fde68a;border-radius:100px;font-size:10px;color:#92400e;font-weight:600;">환율 연동</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main content: 2-col layout (wireframe + spec) -->
+              <div style="flex:1;display:grid;grid-template-columns:1fr 320px;gap:0;overflow:hidden;">
+
+                <!-- Wireframe panel -->
+                <div style="padding:16px;overflow:hidden;">
+                  <!-- Browser frame -->
+                  <div style="background:#0d1a2e;border:1px solid rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.15);">
+                    <div style="background:#1a2540;border-bottom:1px solid rgba(255,255,255,0.08);padding:8px 12px;display:flex;align-items:center;gap:6px;">
+                      <div style="width:8px;height:8px;border-radius:50%;background:#ff5f57;"></div>
+                      <div style="width:8px;height:8px;border-radius:50%;background:#febc2e;"></div>
+                      <div style="width:8px;height:8px;border-radius:50%;background:#28c840;"></div>
+                      <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:4px;padding:3px 10px;font-size:9px;color:#94a3b8;text-align:center;font-family:monospace;">localhost:8000 /</div>
+                    </div>
+                    <!-- Screen 1 mock: 2-col layout -->
+                    <div style="background:#f8fafc;padding:12px;display:grid;grid-template-columns:220px 1fr;gap:10px;min-height:320px;">
+                      <!-- Left: Stock sidebar -->
+                      <div style="background:white;border-radius:10px;border:1px solid #e2e8f0;padding:10px;box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+                        <div style="font-size:10px;font-weight:700;color:#0f172a;margin-bottom:8px;">S&amp;P 500 종목</div>
+                        <!-- Sector filter tabs -->
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
+                          <span style="padding:3px 7px;background:#2563eb;color:white;border-radius:6px;font-size:8px;font-weight:600;">전체</span>
+                          <span style="padding:3px 7px;background:#f1f5f9;color:#475569;border-radius:6px;font-size:8px;">Tech</span>
+                          <span style="padding:3px 7px;background:#f1f5f9;color:#475569;border-radius:6px;font-size:8px;">Health</span>
+                          <span style="padding:3px 7px;background:#f1f5f9;color:#475569;border-radius:6px;font-size:8px;">Finance</span>
+                        </div>
+                        <!-- Stock list -->
+                        <div style="display:flex;flex-direction:column;gap:4px;">
+                          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;">
+                            <span style="font-size:10px;font-weight:700;color:#0f172a;">NVDA</span>
+                            <span style="font-size:9px;font-weight:600;color:#10b981;">+7.2%</span>
+                          </div>
+                          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#eff6ff;border-radius:6px;border:1px solid #bfdbfe;">
+                            <span style="font-size:10px;font-weight:700;color:#1d4ed8;">AAPL</span>
+                            <span style="font-size:9px;font-weight:600;color:#10b981;">+2.4%</span>
+                          </div>
+                          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;">
+                            <span style="font-size:10px;font-weight:700;color:#0f172a;">MSFT</span>
+                            <span style="font-size:9px;font-weight:600;color:#10b981;">+1.8%</span>
+                          </div>
+                          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;">
+                            <span style="font-size:10px;font-weight:700;color:#0f172a;">TSLA</span>
+                            <span style="font-size:9px;font-weight:600;color:#ef4444;">-3.4%</span>
+                          </div>
+                          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;">
+                            <span style="font-size:10px;font-weight:700;color:#0f172a;">AMZN</span>
+                            <span style="font-size:9px;font-weight:600;color:#10b981;">+3.1%</span>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Right: Chat panel -->
+                      <div style="background:white;border-radius:10px;border:1px solid #e2e8f0;padding:10px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                          <div style="width:24px;height:24px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:7px;display:flex;align-items:center;justify-content:center;">
+                            <svg width="11" height="11" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                          </div>
+                          <div style="font-size:10px;font-weight:900;color:#0f172a;">AI 투자 어드바이저</div>
+                          <div style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;background:linear-gradient(to right,#2563eb,#1d4ed8);color:white;border-radius:6px;padding:3px 8px;font-size:9px;font-weight:700;">💡 S-MBTI 진단</div>
+                        </div>
+                        <!-- Chat messages -->
+                        <div style="flex:1;display:flex;flex-direction:column;gap:6px;overflow:hidden;">
+                          <div style="display:flex;gap:6px;align-items:flex-start;">
+                            <div style="width:22px;height:22px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+                              <svg width="10" height="10" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                            </div>
+                            <div style="background:white;border:1px solid #e2e8f0;border-radius:10px;border-top-left-radius:3px;padding:8px 10px;font-size:9px;color:#334155;box-shadow:0 1px 4px rgba(0,0,0,0.05);max-width:85%;">
+                              안녕하세요! <strong style="color:#2563eb;">종목 추천</strong>, <strong style="color:#2563eb;">투자 개념 설명</strong>, <strong style="color:#2563eb;">시장 분석</strong>까지 답변해 드립니다.
+                            </div>
+                          </div>
+                          <div style="display:flex;gap:6px;align-items:flex-start;flex-direction:row-reverse;">
+                            <div style="width:22px;height:22px;background:linear-gradient(135deg,#e2e8f0,#cbd5e1);border-radius:6px;flex-shrink:0;"></div>
+                            <div style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:10px;border-top-right-radius:3px;padding:7px 10px;font-size:9px;color:white;max-width:75%;">
+                              AI 반도체 종목 추천해줘
+                            </div>
+                          </div>
+                          <div style="display:flex;gap:6px;align-items:flex-start;">
+                            <div style="width:22px;height:22px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+                              <svg width="10" height="10" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                            </div>
+                            <div style="background:white;border:1px solid #e2e8f0;border-radius:10px;border-top-left-radius:3px;padding:8px 10px;font-size:9px;color:#334155;box-shadow:0 1px 4px rgba(0,0,0,0.05);max-width:85%;">
+                              🔥 HVID형 추천: <span style="background:#ecfdf5;border-radius:3px;padding:1px 5px;font-weight:700;color:#065f46;">NVDA</span> <span style="background:#ecfdf5;border-radius:3px;padding:1px 5px;font-weight:700;color:#065f46;">AMD</span> <span style="background:#ecfdf5;border-radius:3px;padding:1px 5px;font-weight:700;color:#065f46;">AVGO</span>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Input -->
+                        <div style="margin-top:8px;display:flex;gap:6px;">
+                          <div style="flex:1;padding:7px 10px;background:white;border:1.5px solid #e2e8f0;border-radius:8px;font-size:9px;color:#94a3b8;">투자 성향이나 관심 분야를 알려주세요...</div>
+                          <div style="padding:7px 14px;background:linear-gradient(to right,#2563eb,#1d4ed8);color:white;border-radius:8px;font-size:9px;font-weight:700;">전송</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Spec panel -->
+                <div style="background:white;border-left:1px solid #e5e7eb;padding:16px;overflow:hidden;">
+                  <!-- Screen info card -->
+                  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:10px;">
+                    <div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">화면 정보</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;">
+                        <span style="color:#94a3b8;width:40px;flex-shrink:0;">경로</span>
+                        <code style="background:#eff6ff;color:#1d4ed8;border-radius:4px;padding:2px 6px;font-size:9px;">GET /</code>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;">
+                        <span style="color:#94a3b8;width:40px;flex-shrink:0;">파일</span>
+                        <code style="background:#f1f5f9;color:#475569;border-radius:4px;padding:2px 6px;font-size:9px;">static/index.html</code>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;">
+                        <span style="color:#94a3b8;width:40px;flex-shrink:0;">레이아웃</span>
+                        <span style="font-size:10px;color:#0f172a;font-weight:500;">2컬럼 (사이드바 + 채팅)</span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Components card -->
+                  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:10px;">
+                    <div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">주요 컴포넌트</div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#475569;"><span style="width:6px;height:6px;border-radius:50%;background:#3b82f6;flex-shrink:0;"></span>섹터 필터 탭</div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#475569;"><span style="width:6px;height:6px;border-radius:50%;background:#3b82f6;flex-shrink:0;"></span>종목 리스트 (스크롤)</div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#475569;"><span style="width:6px;height:6px;border-radius:50%;background:#059669;flex-shrink:0;"></span>AI 채팅 인터페이스</div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#475569;"><span style="width:6px;height:6px;border-radius:50%;background:#d97706;flex-shrink:0;"></span>AI 추천 종목 카드</div>
+                      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#475569;"><span style="width:6px;height:6px;border-radius:50%;background:#7c3aed;flex-shrink:0;"></span>S-MBTI 진단 유도 배너</div>
+                    </div>
+                  </div>
+                  <!-- API card -->
+                  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+                    <div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">호출 API</div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span style="background:#d1fae5;color:#065f46;border-radius:4px;padding:2px 6px;font-size:8px;font-weight:700;flex-shrink:0;">POST</span>
+                        <div>
+                          <div style="font-size:10px;font-weight:700;color:#0f172a;font-family:monospace;">/api/recommend</div>
+                          <div style="font-size:9px;color:#94a3b8;">AI 종목 추천</div>
+                        </div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span style="background:#dbeafe;color:#1d4ed8;border-radius:4px;padding:2px 6px;font-size:8px;font-weight:700;flex-shrink:0;">GET</span>
+                        <div>
+                          <div style="font-size:10px;font-weight:700;color:#0f172a;font-family:monospace;">/api/stocks</div>
+                          <div style="font-size:9px;color:#94a3b8;">종목 목록 조회</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="artboard-route">/design-spec</span>
+      </div>
+
+    </div>
+  </div><!-- /row 3 -->
+
+  <!-- Footer -->
+  <div style="border-top:1px solid #ddd;padding-top:22px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;gap:20px;">
+      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:#aaa;">
+        <svg width="28" height="12" viewBox="0 0 28 12" fill="none"><line x1="0" y1="6" x2="22" y2="6" stroke="#bbb" stroke-width="1.5"/><polyline points="18,2 24,6 18,10" stroke="#bbb" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        사용자 흐름 (다음 단계)
+      </div>
+    </div>
+    <div style="font-size:10px;color:#ccc;font-weight:500;letter-spacing:0.3px;">
+      Ant's Foolish Dream · FastAPI · Azure OpenAI · S&amp;P 500 · 2026 캡스톤디자인
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
