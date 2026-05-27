@@ -22,8 +22,8 @@ class Settings(BaseSettings):
     azure_ml_resource_group: Optional[str] = None
     azure_ml_subscription_id: Optional[str] = None
     
-    # 암호화 (기본값 제공)
-    encryption_key: str = "ZkxJX1lJcUlwZkVXQ21ELVdWX1FQY282Smh5VmdXRUYwR1M0X2RfWFJOUT0="
+    # 암호화 (.env에서 반드시 설정 필요: python scripts/generate_key.py 로 생성)
+    encryption_key: Optional[str] = None
     
     class Config:
         env_file = ".env"

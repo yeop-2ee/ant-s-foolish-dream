@@ -1,5 +1,6 @@
 .env
 venv/
+.venv/
 __pycache__/
 *.pyc
 *.pyo
@@ -14,6 +15,17 @@ build/
 .coverage
 htmlcov/
 .DS_Store
+
+# 개발 도구
+.watchfilesignore
+
+# Node 의존성
+node_modules/
+
+# DB 파일
+*.db
+*.db-journal
+*.sqlite
 
 # 데이터 폴더 (암호화된 데이터 저장)
 data/
